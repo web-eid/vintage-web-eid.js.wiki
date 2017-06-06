@@ -5,7 +5,7 @@ Web eID allows to have controlled access to a client side smart card/reader from
 [Android IsoDep](https://developer.android.com/reference/android/nfc/tech/IsoDep.html). The main difference is absence of "discovery methods" that allow the uncontrolled enumeration of readers and the security restriction of sending ISO 7816-4 APDU-s that contain a plain text PIN, a restriction enforced with secure smart card readers with a [PIN firewall](http://pcsclite.alioth.debian.org/ccid/features.html) (search page for "firewall").
 
 The general workflow goes as follows:
- - ask the user for a card/reader to use and establish a connection to it with [`webeid.connect()`](https://github.com/web-eid/web-eid.js#connect)
+ - ask the user for a card/reader to use and establish a connection to it with [`webeid.connect()`](https://github.com/web-eid/web-eid.js#connect). The user experience depends on client hardware and adapts to changes, a few [bad quality screenshots](https://martinpaljak.net/web-eid-pcsc-workflow.png)
  - transceive any APDU-s as necessary, with [`Reader.transmit()`](https://github.com/web-eid/web-eid.js#readertransmitbytes)
  - close the connection with [`Reader.disconnect()`](https://github.com/web-eid/web-eid.js#readerdisconnect)
 
