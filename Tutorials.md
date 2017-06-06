@@ -2,7 +2,7 @@
  - TBD
 ## Accessing a PC/SC smart card reader
 Web eID allows to have controlled access to a smart card/reader. The general workflow should be familiar to anyone with experience with a PC/SC level interface, either directly with [SCard* functions](https://pcsclite.alioth.debian.org/api/group__API.html#details) or [javax.smartcardio](https://docs.oracle.com/javase/8/docs/jre/api/security/smartcardio/spec/javax/smartcardio/package-summary.html) or 
-[Android IsoDep](https://developer.android.com/reference/android/nfc/tech/IsoDep.html). The main difference is absence of "discovery methods" that allow the uncontrolled enumeration of readers and ability to send plain text ISO 7816 APDU-s that contain a plain text PIN, a limitation sometimes enforced with smart card readers with a [PIN firewall](http://pcsclite.alioth.debian.org/ccid/features.html) (search page for "firewall").
+[Android IsoDep](https://developer.android.com/reference/android/nfc/tech/IsoDep.html). The main difference is absence of "discovery methods" that allow the uncontrolled enumeration of readers and the security restriction of sending ISO 7816-4 APDU-s that contain a plain text PIN, a restriction enforced with secure smart card readers with a [PIN firewall](http://pcsclite.alioth.debian.org/ccid/features.html) (search page for "firewall").
 
 The general workflow goes as follows:
  - ask the user for a card/reader to use and establish a connection to it with [`webeid.connect()`](https://github.com/web-eid/web-eid.js#connect)
